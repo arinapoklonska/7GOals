@@ -1,0 +1,298 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7GOals - Особистий планувальник</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Шапка сайту -->
+    <header class="site-header">
+        <div class="header-container">
+
+            <a href="index.html" class="logo">
+                7<span>GO</span>als.
+            </a>
+
+            <nav>
+                <a href="index.html" class="active">
+                    Планувальник
+                </a>
+
+                <a href="experiment.html">
+                    Експеримент
+                </a>
+            </nav>
+
+            <div class="user-profile">
+                <span id="userEmail"></span>
+                <button id="logout">Вийти</button>
+            </div>
+
+        </div>
+    </header>
+
+
+    <main class="main-container">
+
+        <!-- Привітальний блок -->
+        <section class="hero">
+
+            <div class="hero-text">
+
+                <p class="hero-label">
+                    Твій особистий планувальник
+                </p>
+
+                <h1>Маленькі кроки - <br>великі цілі!</h1>
+
+                <p>
+                    Плануй свій день, формуй корисні звички
+                    та відстежуй власний прогрес разом із 7GOals.
+                </p>
+
+                <p id="currentDate"></p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Повідомлення про помилки -->
+        <p id="message" role="status"></p>
+
+
+        <!-- Загальна статистика -->
+        <section class="statistics">
+
+            <div class="stat-card blue-card">
+                <p>Усі завдання</p>
+                <h2 id="totalTasks">0</h2>
+                <span>Заплановані справи</span>
+            </div>
+
+            <div class="stat-card yellow-card">
+                <p>Виконано</p>
+                <h2 id="completedTasks">0</h2>
+                <span>Досягнуті цілі</span>
+            </div>
+
+            <div class="stat-card white-card">
+                <p>Залишилося</p>
+                <h2 id="remainingTasks">0</h2>
+                <span>Невиконані завдання</span>
+            </div>
+
+            <div class="stat-card blue-card">
+                <p>Мій прогрес</p>
+                <h2 id="progressPercent">0%</h2>
+                <span>Виконання завдань</span>
+            </div>
+
+        </section>
+
+
+        <!-- Основні функціональні блоки -->
+        <div class="dashboard">
+
+
+            <!-- Список завдань -->
+            <section class="panel">
+
+                <div class="panel-heading">
+                    <h2>Мої завдання</h2>
+                    <p>Організуй свої повсякденні справи</p>
+                </div>
+
+                <!-- Додавання завдання -->
+                <form id="taskForm" class="add-form">
+
+                    <input type="text"
+                           id="taskInput"
+                           aria-label="Назва нового завдання"
+                           placeholder="Що потрібно зробити?"
+                           maxlength="120"
+                           required>
+
+                    <button type="submit">
+                        + Додати
+                    </button>
+
+                </form>
+
+                <!-- Фільтрація завдань -->
+                <div class="filters">
+
+                    <button type="button"
+                            class="filter-btn active"
+                            data-filter="all">
+                        Усі
+                    </button>
+
+                    <button type="button"
+                            class="filter-btn"
+                            data-filter="active">
+                        Активні
+                    </button>
+
+                    <button type="button"
+                            class="filter-btn"
+                            data-filter="completed">
+                        Виконані
+                    </button>
+
+                </div>
+
+                <!-- Список створюється через JavaScript -->
+                <ul id="taskList" class="item-list"></ul>
+
+                <p id="emptyTasks" class="empty-message">
+                    Тут поки немає завдань.
+                    Додай своє перше завдання!
+                </p>
+
+            </section>
+
+
+            <!-- Трекер звичок -->
+            <section class="panel">
+
+                <div class="panel-heading">
+                    <h2>Мої звички</h2>
+                    <p>Маленькі кроки щодня</p>
+                </div>
+
+                <!-- Додавання звички -->
+                <form id="habitForm" class="add-form">
+
+                    <input type="text"
+                           id="habitInput"
+                           aria-label="Назва нової звички"
+                           placeholder="Додай нову звичку"
+                           maxlength="120"
+                           required>
+
+                    <button type="submit">
+                        + Додати
+                    </button>
+
+                </form>
+
+                <!-- Дні тижня -->
+                <div class="week-days" id="weekDays">
+
+                    <span data-day="1">Пн</span>
+                    <span data-day="2">Вт</span>
+                    <span data-day="3">Ср</span>
+                    <span data-day="4">Чт</span>
+                    <span data-day="5">Пт</span>
+                    <span data-day="6">Сб</span>
+                    <span data-day="0">Нд</span>
+
+                </div>
+
+                <!-- Список звичок -->
+                <ul id="habitList" class="item-list"></ul>
+
+                <p id="emptyHabits" class="empty-message">
+                    Тут поки немає звичок.
+                    Почни з маленького кроку!
+                </p>
+
+                <!-- Прогрес виконання звичок -->
+                <div class="habit-summary">
+
+                    <p id="habitProgress">
+                        Сьогодні виконано: 0 з 0
+                    </p>
+
+                    <div class="progress-track">
+                        <div id="habitProgressBar"
+                             class="progress-bar">
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- Загальний прогрес -->
+        <section class="panel progress-section">
+
+            <div class="progress-heading">
+
+                <div>
+                    <h2>Твій прогрес</h2>
+                    <p id="progressText">
+                        Виконано 0 з 0 завдань
+                    </p>
+                </div>
+
+                <span id="progressValue">0%</span>
+
+            </div>
+
+            <div class="progress-track">
+                <div id="progressBar" class="progress-bar"></div>
+            </div>
+
+        </section>
+
+
+        <!-- Перехід до розрахункового експерименту -->
+        <section class="experiment-banner">
+
+            <div>
+                <h2>Розрахунковий експеримент</h2>
+
+                <p>
+                    Дослідження ефективності послідовних
+                    та паралельних обчислень.
+                </p>
+            </div>
+
+            <a href="experiment.html" class="yellow-button">
+                Перейти до експерименту →
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- Підвал сайту -->
+    <footer class="site-footer">
+
+        <div class="footer-container">
+
+            <div class="logo">
+                7<span>GO</span>als.
+            </div>
+
+            <p>
+                Твої цілі. Твій час. Твій прогрес.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- Підключення бібліотеки Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Підключення до бази даних -->
+    <script src="js/supabase.js"></script>
+
+    <!-- Основна логіка планувальника -->
+    <script src="js/app.js"></script>
+
+</body>
+</html>

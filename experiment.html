@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>7GOals — Експеримент</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+
+        <div class="header-container">
+
+            <a href="index.html" class="logo">
+                7<span>GO</span>als.
+            </a>
+
+            <nav>
+                <a href="index.html">Планувальник</a>
+
+                <a href="experiment.html" class="active">
+                    Експеримент
+                </a>
+            </nav>
+
+        </div>
+
+    </header>
+
+    <main class="main-container">
+
+        <section class="hero">
+
+            <div class="hero-text">
+
+                <p class="hero-label">
+                    Web Workers
+                </p>
+
+                <h1>Розрахунковий експеримент</h1>
+
+                <p>
+                    Порівняння ефективності послідовних
+                    та паралельних обчислень під час
+                    формування статистики завдань.
+                </p>
+
+            </div>
+
+        </section>
+
+        <section class="panel experiment-settings">
+
+            <h2>Параметри експерименту</h2>
+
+            <label for="dataSize">
+                Кількість тестових завдань
+            </label>
+
+            <select id="dataSize">
+
+                <option value="1000">1 000</option>
+                <option value="10000">10 000</option>
+                <option value="100000">100 000</option>
+                <option value="500000">500 000</option>
+                <option value="1000000">1 000 000</option>
+
+            </select>
+
+            <label for="workerCount">
+                Кількість Web Workers
+            </label>
+
+            <select id="workerCount">
+
+                <option value="2">2</option>
+                <option value="4" selected>4</option>
+                <option value="8">8</option>
+
+            </select>
+
+            <button id="runExperiment">
+                Запустити експеримент
+            </button>
+
+            <p id="experimentStatus" role="status"></p>
+
+        </section>
+
+        <section class="statistics experiment-results">
+
+            <div class="stat-card blue-card">
+
+                <p>Послідовний алгоритм</p>
+
+                <h2 id="sequentialTime">—</h2>
+
+                <span>Час виконання, мс</span>
+
+            </div>
+
+            <div class="stat-card yellow-card">
+
+                <p>Паралельний алгоритм</p>
+
+                <h2 id="parallelTime">—</h2>
+
+                <span>Час виконання, мс</span>
+
+            </div>
+
+            <div class="stat-card white-card">
+
+                <p>Прискорення</p>
+
+                <h2 id="speedup">—</h2>
+
+                <span>Коефіцієнт S</span>
+
+            </div>
+
+            <div class="stat-card blue-card">
+
+                <p>Ефективність</p>
+
+                <h2 id="efficiency">—</h2>
+
+                <span>Коефіцієнт E</span>
+
+            </div>
+
+        </section>
+
+        <section class="panel">
+
+            <h2>Результати обчислень</h2>
+
+            <p id="calculationResult">
+                Запусти експеримент для отримання результатів.
+            </p>
+
+            <p id="conclusion"></p>
+
+        </section>
+
+        <section class="panel experiment-history">
+
+            <h2>Історія вимірювань</h2>
+
+            <div class="table-wrapper">
+
+                <table class="results-table">
+
+                    <thead>
+                        <tr>
+                            <th>Записи</th>
+                            <th>Workers</th>
+                            <th>Посл., мс</th>
+                            <th>Пар., мс</th>
+                            <th>S</th>
+                            <th>E, %</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="resultsBody"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+
+        <div class="footer-container">
+
+            <div class="logo">
+                7<span>GO</span>als.
+            </div>
+
+            <p>Паралельні та розподілені обчислення</p>
+
+        </div>
+
+    </footer>
+
+    <script src="js/experiment.js"></script>
+
+</body>
+</html>
